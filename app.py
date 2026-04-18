@@ -13,11 +13,12 @@ import os
 # 兼容 Streamlit Cloud 的路径处理
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
+   sys.path.insert(0, ROOT_DIR)
+sys.path.insert(0, os.path.join(ROOT_DIR, 'data'))
+sys.path.insert(0, os.path.join(ROOT_DIR, 'modules'))
 
-from data.generate_sample_data import generate_financial_data
-from modules.risk_engine import full_analysis_pipeline, RISK_LEVELS
-
+from generate_sample_data import generate_financial_data
+from risk_engine import full_analysis_pipeline, RISK_LEVELS
 # ==================== 页面配置 ====================
 st.set_page_config(
     page_title="AuditArc 审迹 | AI审计风险识别系统",
